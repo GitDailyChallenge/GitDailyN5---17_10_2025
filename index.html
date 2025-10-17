@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="GitDaily — project" />
+    <title>GitDaily</title>
+
+    <!-- Replace or create styles.css in the same folder -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <button id="actionBtn" aria-live="polite" aria-busy="false" class="btn">
+        <span class="label">Submit</span>
+        <!-- spinner -->
+        <svg
+          class="spinner"
+          viewBox="0 0 50 50"
+          width="18"
+          height="18"
+          aria-hidden="true"
+        >
+          <circle cx="25" cy="25" r="20" stroke-width="4" fill="none" />
+        </svg>
+        <!-- checkmark -->
+        <svg
+          class="check"
+          viewBox="0 0 52 52"
+          width="18"
+          height="18"
+          aria-hidden="true"
+        >
+          <path
+            d="M14 27 L22 34 L38 16"
+            stroke-width="4"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+      <button id="confirmBtn" class="btn secondary unclicked" hidden>
+        ✅ Check
+      </button>
+    </div>
+
+    <!-- index.html -->
+
+    <script src="script.js"></script>
+  </body>
+</html>

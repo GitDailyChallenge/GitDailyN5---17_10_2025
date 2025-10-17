@@ -1,0 +1,99 @@
+:root {
+  --btn-bg: #0a74ff;
+  --btn-fg: #fff;
+  --size: 44px;
+}
+.container {
+  max-width: 400px;
+  margin: 40px auto;
+  margin-top: 200px;
+  padding: 24px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-family: Arial, sans-serif;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  height: var(--size);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 0;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: visible;
+}
+.label {
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.spinner,
+.check {
+  position: relative;
+  display: none;
+}
+
+/* Spinner appearance and animation */
+.spinner circle {
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-dasharray: 90;
+  stroke-dashoffset: 60;
+  transform-origin: 50% 50%;
+  stroke-linecap: round;
+}
+.spin {
+  display: inline-block;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Checkmark draw animation */
+.check path {
+  stroke: #fff;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  transition: stroke-dashoffset 0.4s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* States */
+.btn.loading .label {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+.btn.loading .spinner {
+  display: inline-block;
+}
+.btn.success {
+  background: #0bb64d;
+}
+.btn.success .spinner {
+  display: none;
+}
+.btn.success .check {
+  display: inline-block;
+}
+.btn.success .check path {
+  stroke-dashoffset: 0;
+}
+.secondary {
+  background: #f1f1f1;
+  color: #333;
+  margin-top: 10px;
+  display: inline-flex;
+}
+
+.secondary:hover {
+  background: #e4e4e4;
+}
+.unclicked {
+  display: none;
+}
